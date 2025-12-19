@@ -1,0 +1,461 @@
+// Harold C. Gavino
+ion-content {
+  --background: linear-gradient(135deg, #0f2a3a 0%, #14425a 40%, #1a556e 100%);
+}
+
+ion-toolbar {
+  --background: #111e27;
+  --color: #ffffff;
+  border-bottom: 2px solid #1aa3c4;
+}
+
+ion-title {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.login-wrapper {
+  display:flex;
+  padding-bottom: 190px;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.login-logo {
+  font-size: 4rem;
+  color: #1aa3c4;
+  margin-top: 15px;
+}
+
+.login-subtitle {
+  color: #bcd7e5;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.error-message {
+  color: #ff4961;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 15px 0;
+  font-size: 0.85rem;
+}
+
+.main-table {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 12px;
+  
+  display: flex;
+  flex-direction: column;
+  flex: 1; 
+  margin: 0 16px 16px 16px;
+  overflow: hidden;
+}
+
+.header-row {
+  background: rgba(26, 163, 196, 0.2) !important;
+  border-radius: 5px;
+  border-bottom: 2px solid #1aa3c4 !important;
+  color: #1aa3c4;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 12px 0;
+  text-align: center;
+}
+
+.data-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  align-items: center;
+  min-height: 55px;
+  text-align: center;
+}
+
+.id-col { font-weight: bold; color: #bcd7e5; }
+.name-col {
+  text-align: left;
+  padding-left: 14px !important;
+  color: #ffffff;
+  font-weight: 500;
+}
+.low-stock-text { color: #ff4961; font-weight: bold; }
+
+.stats-container { padding: 16px; }
+
+.revenue-card {
+  background: linear-gradient(135deg, #1aa3c4 0%, #0d47a1 100%) !important;
+  text-align: center;
+  margin-bottom: 20px;
+  border: none;
+}
+
+.total-value-label { 
+  font-size: 0.9rem;
+  color: #e0f2fb;
+  opacity: 0.9;
+}
+.total-value-amount { 
+  font-size: 2.5rem; 
+  font-weight: 800;
+  margin: 10px 0;
+  color:#bcd7e5;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  margin: 5px;
+}
+
+.stat-box ion-icon { font-size: 2rem; margin-right: 12px; }
+.stat-box.warning ion-icon { color: #ffd534; }
+.stat-box.success ion-icon { color: #2dd36f; }
+
+.stat-info { display: flex; flex-direction: column; }
+.stat-label { font-size: 0.75rem; color: #bcd7e5; }
+.stat-number { font-size: 1.4rem; font-weight: bold; }
+
+.section-title { font-size: 1.1rem; margin: 25px 0 15px 5px; color: #ffffff; }
+
+.insights-container ion-list {
+  background: transparent;
+  padding: 0;
+}
+
+.insight-item {
+  --background: rgba(255, 255, 255, 0.05);
+  --inner-padding-end: 15px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.insight-item h2 {
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.insight-item p {
+  font-size: 0.85rem;
+  color: #bcd7e5;
+  margin: 0;
+}
+
+.insight-item:active {
+  --background: rgba(255, 255, 255, 0.1);
+}
+// Harold C. Gavino
+
+// Edward Nelson N. Salvador
+.fixed-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.scrollable-table-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  
+  -webkit-overflow-scrolling: touch; 
+}
+
+.scrollable-table-body::-webkit-scrollbar {
+  width: 5px;
+}
+.scrollable-table-body::-webkit-scrollbar-thumb {
+  background: #1aa3c4; 
+  border-radius: 4px;
+}
+
+.edit-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 30px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.edit-card {
+  width: 95%;
+  max-width: 400px;
+  border: 1px solid #1aa3c4;
+  background: #111e27 !important;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+  animation: modalPop 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+}
+
+// Mark John Paul M. Elvambuena
+ion-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+ion-item {
+  --background: rgba(255,255,255,0.08);
+  --border-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+ion-label { color: #d9e6ee !important; }
+p { color: #dbecf7; }
+
+ion-button {
+  --background: #1aa3c4;
+  --color: #ffffff;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+ion-tab-bar {
+  --background: rgba(13, 54, 72, 0.98);
+  backdrop-filter: blur(10px);
+  height: 60px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 5px;
+}
+
+ion-tab-button {
+  --color: #bcd7e5;
+  --color-selected: #ffffff;
+  --background: transparent;
+  transition: background-color 0.2s ease;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+ion-tab-button.tab-selected {
+  background: rgba(26, 163, 196, 0.15);
+  box-shadow: inset 0 -2px 0 0 #1aa3c4;
+}
+
+ion-tab-button:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+ion-tab-button ion-icon {
+  font-size: 24px; 
+  margin-bottom: 2px;
+  transition: transform 0.2s ease;
+}
+
+ion-tab-button.tab-selected ion-icon {
+  transform: translateY(-2px);
+  color: #1aa3c4;
+}
+
+ion-tab-button ion-label {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+// Harold C. Gavino
+.add-stock-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding-bottom: 20px;
+}
+
+.register-card {
+  margin: 20px;
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid rgba(26, 163, 196, 0.3) !important;
+}
+
+.register-header {
+  text-align: center;
+  padding: 25px 0 10px 0;
+}
+
+.register-header ion-card-title {
+  color: #1aa3c4;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.register-header p {
+  font-size: 0.85rem;
+  color: #bcd7e5;
+  margin-top: 5px;
+}
+
+.spaced-item {
+  margin-bottom: 20px !important;
+  --padding-start: 10px;
+}
+
+.add-item-btn {
+  margin-top: 30px;
+  height: 55px;
+  --background: #2dd36f;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+.restock-modal {
+  border: 1px solid #ff4961 !important;
+  border-top: 6px solid #ff4961 !important;
+  background: #0d1b26 !important;
+  max-height: 80vh; 
+  display: flex;
+  flex-direction: column;
+}
+
+.restock-header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-group {
+  flex-grow: 1;
+  padding-left: 5px;
+}
+
+.title-group ion-card-title {
+  color: #ff4961 !important;
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.restock-body {
+  padding: 0 !important;
+  overflow-y: auto; 
+  flex-grow: 1;
+}
+
+.low-stock-list {
+  background: transparent !important;
+}
+
+.low-stock-item {
+  --background: rgba(255, 255, 255, 0.03);
+  --padding-start: 15px;
+  --inner-padding-top: 12px;
+  --inner-padding-bottom: 12px;
+  margin-bottom: 2px;
+}
+
+.item-name {
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.item-qty {
+  color: #ff4961 !important;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.warning-blink {
+  color: #ffd534;
+  font-size: 1.2rem;
+  animation: blink 1.5s infinite;
+}
+
+.bulk-action-bar {
+  padding: 12px;
+  background: rgba(45, 211, 111, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bulk-action-bar ion-button {
+  --background: #2dd36f;
+  font-weight: bold;
+}
+
+.restock-body .low-stock-list {
+  background: #0d1b26 !important;
+}
+// Edward Nelson N. Salvador
+
+ion-icon[name="flash-outline"] {
+  margin-right: 5px;
+}
+
+.table-body {
+  max-height: 60vh; 
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  
+  -webkit-overflow-scrolling: touch; 
+}
+
+.table-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.table-body::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.table-body::-webkit-scrollbar-thumb {
+  background: rgba(26, 163, 196, 0.4);
+  border-radius: 4px;
+}
+
+.table-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 163, 196, 0.8);
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; backdrop-filter: blur(0px); }
+  to { opacity: 1; backdrop-filter: blur(8px); }
+}
+
+@keyframes modalPop {
+  0% { opacity: 0; transform: scale(0.8) translateY(-30px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}

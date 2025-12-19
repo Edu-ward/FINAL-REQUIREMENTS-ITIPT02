@@ -1,0 +1,320 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <!-- Mark John Paul M. Elvambuena -->
+    @if (isLoggedIn) {
+      <ion-title>Inventory Tracker</ion-title>
+      <ion-buttons slot="end">
+        <ion-button (click)="logout()" color="light">
+          <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    } @else {
+      <ion-title>Inventory Login</ion-title>
+    }
+  </ion-toolbar>
+</ion-header>
+
+
+<!-- Mark John Paul M. Elvambuena -->
+@if (!isLoggedIn) {
+  <ion-content class="ion-padding">
+    <div class="login-wrapper">
+      <ion-card class="login-card">
+        <div class="login-logo">
+          <ion-icon name="cube-outline"></ion-icon>
+        </div>
+        <ion-card-header>
+          <ion-card-title>Inventory Tracker</ion-card-title>
+          <p class="login-subtitle">Sign in to manage your stock</p>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-item lines="none" class="custom-input" style="margin-bottom: 15px;">
+            <ion-icon name="person-outline" slot="start"></ion-icon>
+            <ion-input label="Username" labelPlacement="floating" [(ngModel)]="loginUsername" placeholder="Enter username"></ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="custom-input" style="margin-bottom: 15px;">
+            <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+            <ion-input label="Password" labelPlacement="floating" type="password" [(ngModel)]="loginPassword" placeholder="Enter password"></ion-input>
+          </ion-item>
+
+          @if (loginError) {
+            <div class="error-message">
+              <ion-icon name="alert-circle-outline"></ion-icon>
+              <span>Incorrect username or password.</span>
+            </div>
+          }
+
+          <ion-button expand="block" class="login-button" (click)="login()">
+            Login
+            <ion-icon slot="end" name="log-in-outline"></ion-icon>
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ion-content>
+} @else {
+  <ion-tabs>
+  <!-- Harold C. Gavino -->
+    <ion-tab-bar slot="top" style="padding-top:48px;">
+      <ion-tab-button tab="list">
+        <ion-icon name="list-outline"></ion-icon>
+        <ion-label>Inventory</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="add">
+        <ion-icon name="add-circle-outline"></ion-icon>
+        <ion-label>Add Item</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="stats">
+        <ion-icon name="stats-chart-outline"></ion-icon>
+        <ion-label>Statistics</ion-label>
+      </ion-tab-button>
+    </ion-tab-bar> 
+  <!-- Harold C. Gavino -->
+
+
+    <!-- Edward Nelson N. Salvador -->
+    <ion-tab tab="list">
+      <ion-content [scrollY]="false">
+        
+        <div class="fixed-content-wrapper">
+          
+          <div class="ion-padding-horizontal ion-padding-top">
+            <ion-item class="search-container" style="margin-bottom:10px; border-radius: 12px;">
+              <ion-icon name="search-outline" slot="start" style="color: #1aa3c4;"></ion-icon>
+              <ion-input placeholder="Search item name..." [(ngModel)]="searchTerm" (ionInput)="filterList()"></ion-input>
+            </ion-item>
+
+            <p style="margin:0 0 10px 10px; color: #ffffff; font-size: 1rem;">
+              Items: {{ filteredInventory.length }}
+            </p>
+          </div>
+
+          <ion-grid class="main-table">
+            
+            <ion-row class="header-row">
+              <ion-col size="1.2">ID</ion-col>
+              <ion-col size="3.3">Name</ion-col>
+              <ion-col size="2">Qty</ion-col>
+              <ion-col size="2.5">Price</ion-col>
+              <ion-col size="3">Actions</ion-col>
+            </ion-row>
+
+            <div class="scrollable-table-body">
+              @for (item of filteredInventory; track item.id) {
+                <ion-row class="data-row">
+                  <ion-col size="1.2" class="id-col">{{ item.id }}</ion-col>
+                  <ion-col size="3.3" class="name-col">{{ item.name }}</ion-col>
+                  <ion-col size="2" [class.low-stock-text]="item.quantity <= 50">{{ item.quantity }}</ion-col>
+                  <ion-col size="2.5" style="color: #2dd36f; font-weight: bold;">₱{{ item.price }}</ion-col>
+                  <ion-col size="3" class="action-btns">
+                    <ion-button size="small" class="edit-btn" (click)="startEdit(item)">
+                      <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+                    </ion-button>
+                    <ion-button size="small" color="danger" class="delete-btn" (click)="deleteItem(item.id)">
+                      <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                    </ion-button>
+                  </ion-col>
+                </ion-row>
+              }
+              @empty {
+                <div style="text-align:center; padding: 40px; color: #bcd7e5;">
+                  <ion-icon name="cube-outline" style="font-size: 3rem; opacity: 0.3;"></ion-icon>
+                  <p>No items found.</p>
+                </div>
+              }
+            </div>
+          </ion-grid>
+      
+        </div>
+
+        @if (editingId != null) {
+          <div class="edit-overlay">
+            <ion-card class="edit-card">
+              <ion-card-header>
+                <ion-card-title style="color: #1aa3c4;">Edit Product</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <ion-item lines="full">
+                  <ion-label position="stacked">Product Name</ion-label>
+                  <ion-input [(ngModel)]="editName"></ion-input>
+                </ion-item>
+                <ion-item lines="full" style="margin-top:10px;">
+                  <ion-label position="stacked">Quantity</ion-label>
+                  <ion-input type="number" [(ngModel)]="editQuantity"></ion-input>
+                </ion-item>
+                <ion-item lines="full" style="margin-top:10px;">
+                  <ion-label position="stacked">Price (₱)</ion-label>
+                  <ion-input type="number" [(ngModel)]="editPrice"></ion-input>
+                </ion-item>
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                  <ion-button color="medium" fill="clear" (click)="cancelEdit()">Cancel</ion-button>
+                  <ion-button (click)="saveEdit()">Update Item</ion-button>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </div>
+        }
+      </ion-content>
+    </ion-tab>
+
+    <ion-tab tab="add">
+      <ion-content>
+        <div class="tab-content-container">
+          <div class="add-stock-wrapper">
+            <ion-card class="register-card">
+              <div class="register-header">
+                <ion-card-title>Register New Stock</ion-card-title>
+                <p>Enter details to expand your inventory</p>
+              </div>
+
+              <ion-card-content>
+                <ion-item lines="full" class="spaced-item">
+                  <ion-icon name="pricetag-outline" slot="start" color="primary"></ion-icon>
+                  <ion-label position="stacked">Product Name</ion-label>
+                  <ion-input [(ngModel)]="newName" placeholder="e.g. Wireless Mouse"></ion-input>
+                </ion-item>
+
+                <ion-item lines="full" class="spaced-item">
+                  <ion-icon name="layers-outline" slot="start" color="primary"></ion-icon>
+                  <ion-label position="stacked">Total Quantity</ion-label>
+                  <ion-input type="number" [(ngModel)]="newQuantity" placeholder="0"></ion-input>
+                </ion-item>
+
+                <ion-item lines="full" class="spaced-item">
+                  <ion-icon name="cash-outline" slot="start" color="primary"></ion-icon>
+                  <ion-label position="stacked">Unit Price (₱)</ion-label>
+                  <ion-input type="number" [(ngModel)]="newPrice" placeholder="0.00"></ion-input>
+                </ion-item>
+
+                <ion-button expand="block" class="add-item-btn" (click)="addItem()">
+                  <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
+                  ADD TO INVENTORY
+                </ion-button>
+              </ion-card-content>
+            </ion-card>
+          </div>
+        </div>
+      </ion-content>
+    </ion-tab>
+
+    <ion-tab tab="stats">
+      <ion-content>
+        <div class="stats-container" style="position: relative;">
+          
+          <ion-card class="revenue-card">
+            <ion-card-content>
+              <div class="total-value-label">Total Inventory Value</div>
+              <div class="total-value-amount">₱{{ totalValue }}</div>
+              <p>Calculated from {{ totalItems }} items in stock</p>
+            </ion-card-content>
+          </ion-card>
+
+          <ion-grid class="ion-no-padding">
+            <ion-row>
+              <ion-col size="6">
+                <div class="stat-box warning">
+                  <ion-icon name="alert-circle-outline"></ion-icon>
+                  <div class="stat-info">
+                    <span class="stat-label">Low Stock</span>
+                    <span class="stat-number">{{ lowStock }}</span>
+                  </div>
+                </div>
+              </ion-col>
+              <ion-col size="6">
+                <div class="stat-box success">
+                  <ion-icon name="trending-up-outline"></ion-icon>
+                  <div class="stat-info">
+                    <span class="stat-label">High Stock</span>
+                    <span class="stat-number">{{ highStock }}</span>
+                  </div>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <h3 class="section-title">Quick Insights</h3>
+
+          <div class="insights-container">
+            <ion-list lines="none">
+              <ion-item class="insight-item">
+                <ion-icon name="cube-outline" slot="start" color="primary"></ion-icon>
+                <ion-label>
+                  <h2>Total Quantity</h2>
+                  <p>Sum of all units in warehouse</p>
+                </ion-label>
+                <ion-badge slot="end" color="primary">{{ totalQuantity }}</ion-badge>
+              </ion-item>
+
+              <ion-item class="insight-item" (click)="showRestockModal()" detail="false">
+                <ion-icon name="notifications-outline" slot="start" color="danger"></ion-icon>
+                <ion-label>
+                  <h2>Restock Alerts</h2>
+                  <p>{{ lowStock }} items need attention</p>
+                </ion-label>
+                <ion-button slot="end">
+                  <ion-icon name="chevron-forward" size="small" color="danger"></ion-icon>
+                </ion-button>
+              </ion-item>
+            </ion-list>
+          </div>
+
+          @if (isShowingLowStock) {
+            <div class="edit-overlay"> 
+              <ion-card class="edit-card restock-modal">
+                <ion-card-header class="restock-header">
+                  <div class="header-flex">
+                    
+                    <ion-button fill="clear" color="light" size="small" (click)="isShowingLowStock = false" style="margin-right: 5px;">
+                      <ion-icon name="chevron-back-outline" slot="icon-only" style="color:#bcd7e5; padding-right:15px;"></ion-icon>
+                    </ion-button>
+
+                    <div class="title-group">
+                      <ion-card-title>Restock Needed</ion-card-title>
+                      <p style="color:rgba(255, 255, 255, 0.738);">{{ lowStock }} items below threshold</p>
+                    </div>
+
+                    <ion-button fill="clear" color="light" (click)="isShowingLowStock = false">
+                      <ion-icon name="close-outline"></ion-icon>
+                    </ion-button>
+                  </div>
+                </ion-card-header>
+                
+                <ion-card-content class="restock-body">
+                  <div class="bulk-action-bar">
+                    <ion-button expand="block" color="success" size="small" (click)="bulkRestock()">
+                      <ion-icon name="flash-outline" slot="start"></ion-icon>
+                      BULK ADD +50 TO ALL
+                    </ion-button>
+                  </div>
+
+                  <ion-list lines="full" class="low-stock-list">
+                    @for (item of filteredInventory; track item.id) {
+                      @if (item.quantity <= 50) {
+                        <ion-item class="low-stock-item">
+                          <ion-icon name="warning" slot="start" class="warning-blink"></ion-icon>
+                          <ion-label>
+                            <h2 class="item-name">{{ item.name }}</h2>
+                            <p class="item-qty">Stock: <strong>{{ item.quantity }}</strong></p>
+                          </ion-label>
+                          <ion-button slot="end" size="small" fill="solid" color="primary" 
+                            (click)="quickRestockItem(item)">
+                            Restock
+                          </ion-button>
+                        </ion-item>
+                      }
+                    }
+                  </ion-list>
+                </ion-card-content>
+              </ion-card>
+            </div>
+          }
+        </div>
+      </ion-content>
+    </ion-tab>
+    <!-- Edward Nelson N. Salvador -->
+  </ion-tabs>
+}
